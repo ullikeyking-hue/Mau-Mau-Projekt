@@ -1,0 +1,20 @@
+class Karte:
+    FARBEN  = ["♠", "♥", "♦", "♣"]
+    WERTE = ["2","3","4","5","6","7","8","9","10","B","D","K","A"]
+
+    def __init__(self, farbe, wert):
+        self.farbe = farbe
+        self.wert = wert
+
+
+class Deck:
+    def __init__(self):     # erzeuge ein (Objekt von) Deck 
+        self.karten = []    # Das Deck hat eine leere Liste namens karten, die die Karten des Decks enthalten soll
+        for farbe in Karte.FARBEN:      # iteriert durch die Liste FARBEN der Klasse Karte
+            for wert in Karte.WERTE:    # iteriert durch die Liste WERTE der Klasse Karte
+                self.karten.append(Karte(farbe, wert))      # Pro Iteration wird eine neue Karte erstellt und zur Liste karten hinzugefügt, bis im Deck 52 Karten sind
+        self.karten = self.karten * 2      # Das Deck wird verdoppelt, sodass es insgesamt 104 Karten enthält
+        
+
+class Spieler:
+    def __init__(self, name):
